@@ -81,7 +81,9 @@ const sessionOptions = {
 //     res.send("root");
 // });
 
-
+app.get('/', (req, res) => {
+  res.redirect('/listings');
+});
 
 
 app.use(session(sessionOptions));   
