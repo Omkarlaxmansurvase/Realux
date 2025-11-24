@@ -116,6 +116,11 @@ app.use("/listings",listingsRouter)
 app.use("/listings/:id/reviews",reviewsRouter)
 app.use("/",userRouter);
 
+app.use((req, res, next) => {
+    res.locals.currUser = req.user || null;
+    next();
+});
+
 
 app.all(/.*/,(req,res,next)=>{
     next(new ExpressError(404,"page not found"));
